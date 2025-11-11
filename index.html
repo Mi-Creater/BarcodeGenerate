@@ -1,0 +1,855 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Advanced Barcode Generator — Excel Paste</title>
+<style>
+  :root {
+    --primary: #4361ee;
+    --primary-dark: #3a56d4;
+    --secondary: #6c757d;
+    --success: #38b000;
+    --danger: #e63946;
+    --warning: #ff9e00;
+    --light: #f8f9fa;
+    --dark: #212529;
+    --border: #dee2e6;
+    --card-bg: #ffffff;
+    --body-bg: #f5f6fa;
+    --text: #333333;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: system-ui, Segoe UI, Roboto, Arial, sans-serif;
+    margin: 0;
+    padding: 16px;
+    color: var(--text);
+    background: var(--body-bg);
+    line-height: 1.5;
+  }
+  
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .logo-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--primary);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+  }
+  
+  .app-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary);
+  }
+  
+  .wrap {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    transition: box-shadow 0.2s;
+  }
+  
+  .card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  }
+  
+  .card h3 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    color: var(--primary);
+    font-size: 1.2rem;
+  }
+  
+  .card-section {
+    margin-bottom: 20px;
+  }
+  
+  .card-section-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  
+  .card-section-title i {
+    color: var(--primary);
+  }
+  
+  textarea {
+    width: 100%;
+    height: 160px;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    resize: vertical;
+    font-family: monospace;
+    font-size: 14px;
+    transition: border-color 0.2s;
+  }
+  
+  textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.2);
+  }
+  
+  label {
+    display: block;
+    margin-top: 12px;
+    font-weight: 500;
+    font-size: 0.9rem;
+  }
+  
+  input, select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    margin-top: 6px;
+    transition: border-color 0.2s;
+  }
+  
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.2);
+  }
+  
+  .input-group {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .input-group > * {
+    flex: 1;
+  }
+  
+  button {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 0;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  
+  button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+  
+  button:active {
+    transform: translateY(0);
+  }
+  
+  button.secondary {
+    background: var(--secondary);
+  }
+  
+  button.secondary:hover {
+    background: #5a6268;
+  }
+  
+  button.success {
+    background: var(--success);
+  }
+  
+  button.success:hover {
+    background: #2d9500;
+  }
+  
+  button.danger {
+    background: var(--danger);
+  }
+  
+  button.danger:hover {
+    background: #d32f2f;
+  }
+  
+  .button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  
+  .button-group button {
+    flex: 1;
+  }
+  
+  #labels {
+    display: grid;
+    gap: 12px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    min-height: 400px;
+  }
+  
+  .label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border: 1px dashed #adb5bd;
+    border-radius: 8px;
+    background: white;
+    transition: all 0.2s;
+  }
+  
+  .label:hover {
+    border-color: var(--primary);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+  
+  .sku {
+    margin-bottom: 6px;
+    font-weight: 600;
+    text-align: center;
+  }
+  
+  .barcode-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin: 8px 0;
+  }
+  
+  .barcode-text {
+    margin-top: 6px;
+    text-align: center;
+    font-family: monospace;
+  }
+  
+  .preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+  
+  .preview-controls {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .preview-controls button {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+  
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 15px;
+  }
+  
+  .tab {
+    padding: 10px 16px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  
+  .tab.active {
+    border-bottom-color: var(--primary);
+    color: var(--primary);
+  }
+  
+  .tab-content {
+    display: none;
+  }
+  
+  .tab-content.active {
+    display: block;
+  }
+  
+  .printer-preset {
+    background: #f1f3f9;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+  
+  .printer-preset:hover {
+    background: #e9ecef;
+  }
+  
+  .printer-preset.active {
+    border-color: var(--primary);
+    background: #e7f0ff;
+  }
+  
+  .printer-preset h4 {
+    margin: 0 0 5px 0;
+    font-size: 1rem;
+  }
+  
+  .printer-preset p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--secondary);
+  }
+  
+  .color-picker {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  
+  .color-option {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+  }
+  
+  .color-option.active {
+    border-color: var(--dark);
+  }
+  
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    padding: 10px 15px;
+    background: #e9ecef;
+    border-radius: 6px;
+    font-size: 0.9rem;
+  }
+  
+  .status-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  
+  @media (max-width: 1024px) {
+    .wrap {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  @media print {
+    body {
+      margin: 0;
+      background: white;
+    }
+    
+    .container {
+      max-width: none;
+    }
+    
+    .wrap > *:not(#printArea) {
+      display: none;
+    }
+    
+    #printArea {
+      box-shadow: none;
+      border: none;
+      padding: 0;
+    }
+    
+    #labels {
+      gap: 0;
+      padding: 0;
+      background: white;
+    }
+    
+    .label {
+      border: 1px solid #ccc;
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="logo-icon">BC</div>
+        <h1 class="app-title">Advanced Barcode Generator</h1>
+      </div>
+      <div class="status-bar">
+        <div class="status-item">
+          <i>📊</i> <span id="totalLabels">0 labels</span>
+        </div>
+        <div class="status-item">
+          <i>🖨️</i> <span id="printerStatus">Ready</span>
+        </div>
+      </div>
+    </header>
+    
+    <div class="wrap">
+      <!-- Left Controls -->
+      <div class="card">
+        <h3>Data Input</h3>
+        <div class="card-section">
+          <div class="card-section-title">
+            <i>📋</i> Paste Excel Data
+          </div>
+          <textarea id="pasteArea" placeholder="Paste Excel data with format: Barcode | SKU | Qty&#10;Example:&#10;1234567890123, ABC-001, 5&#10;9876543210987, XYZ-002, 3"></textarea>
+          <div class="button-group">
+            <button id="parseBtn">
+              <i>🔍</i> Generate Labels
+            </button>
+            <button id="clearBtn" class="secondary">
+              <i>🗑️</i> Clear
+            </button>
+          </div>
+        </div>
+        
+        <h3>Layout Settings</h3>
+        <div class="card-section">
+          <div class="card-section-title">
+            <i>📐</i> Grid Layout
+          </div>
+          <div class="input-group">
+            <div>
+              <label>Columns</label>
+              <input type="number" id="cols" value="4" min="1" max="8" />
+            </div>
+            <div>
+              <label>Rows</label>
+              <input type="number" id="rows" value="10" min="1" max="50" />
+            </div>
+          </div>
+          
+          <div class="card-section-title" style="margin-top: 20px;">
+            <i>📏</i> Barcode Dimensions
+          </div>
+          <div class="input-group">
+            <div>
+              <label>Height (px)</label>
+              <input type="number" id="bcHeight" value="70" min="20" max="200" />
+            </div>
+            <div>
+              <label>Width Scale</label>
+              <input type="number" step="0.1" id="bcWidth" value="1" min="0.5" max="3" />
+            </div>
+          </div>
+          
+          <div class="card-section-title" style="margin-top: 20px;">
+            <i>🔤</i> Text Settings
+          </div>
+          <div class="input-group">
+            <div>
+              <label>SKU Font Size</label>
+              <input type="number" id="skuFontSize" value="12" min="8" max="24" />
+            </div>
+            <div>
+              <label>Barcode Font Size</label>
+              <input type="number" id="fontSize" value="12" min="8" max="24" />
+            </div>
+          </div>
+          
+          <div class="card-section-title" style="margin-top: 20px;">
+            <i>🎨</i> Color Scheme
+          </div>
+          <div class="color-picker">
+            <div class="color-option active" style="background-color: #4361ee;" data-color="default"></div>
+            <div class="color-option" style="background-color: #38b000;" data-color="green"></div>
+            <div class="color-option" style="background-color: #e63946;" data-color="red"></div>
+            <div class="color-option" style="background-color: #ff9e00;" data-color="orange"></div>
+            <div class="color-option" style="background-color: #000000;" data-color="purple"></div>
+          </div>
+        </div>
+        
+        <h3>Printer Setup</h3>
+        <div class="tabs">
+          <div class="tab active" data-tab="presets">Presets</div>
+          <div class="tab" data-tab="custom">Custom</div>
+        </div>
+        
+        <div class="tab-content active" id="presets-tab">
+          <div class="printer-preset active" data-preset="a4">
+            <h4>A4 Sheet (HP LaserJet)</h4>
+            <p>210 × 297 mm • Standard office printer</p>
+          </div>
+          <div class="printer-preset" data-preset="zebra">
+            <h4>Zebra Label Printer</h4>
+            <p>4 × 6 inches • Thermal barcode printer</p>
+          </div>
+          <div class="printer-preset" data-preset="tsc">
+            <h4>TSC TTP-244 Pro</h4>
+            <p>4 × 2 inches • Industrial thermal printer</p>
+          </div>
+        </div>
+        
+        <div class="tab-content" id="custom-tab">
+          <div class="input-group">
+            <div>
+              <label>Paper Width (mm)</label>
+              <input type="number" id="paperWidth" value="210" min="50" max="500" />
+            </div>
+            <div>
+              <label>Paper Height (mm)</label>
+              <input type="number" id="paperHeight" value="297" min="50" max="500" />
+            </div>
+          </div>
+          <div class="input-group">
+            <div>
+              <label>Margin Top (mm)</label>
+              <input type="number" id="marginTop" value="10" min="0" max="50" />
+            </div>
+            <div>
+              <label>Margin Left (mm)</label>
+              <input type="number" id="marginLeft" value="10" min="0" max="50" />
+            </div>
+          </div>
+        </div>
+        
+        <div class="button-group" style="margin-top: 20px;">
+          <button id="downloadPdf" class="success">
+            <i>📥</i> Download PDF
+          </button>
+          <button id="printBtn" class="secondary">
+            <i>🖨️</i> Print Labels
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Preview -->
+      <div class="card" id="printArea">
+        <div class="preview-header">
+          <h3>Preview / Print Area</h3>
+          <div class="preview-controls">
+            <button id="zoomOut" class="secondary">-</button>
+            <button id="zoomReset" class="secondary">100%</button>
+            <button id="zoomIn" class="secondary">+</button>
+          </div>
+        </div>
+        <div id="labels" style="grid-template-columns: repeat(4, 1fr)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    let currentZoom = 1;
+    let currentColorScheme = 'default';
+    let currentPrinter = 'a4';
+
+    // Color schemes
+    const colorSchemes = {
+      default: { primary: '#4361ee', secondary: '#6c757d', success: '#38b000', danger: '#e63946' },
+      green: { primary: '#38b000', secondary: '#6c757d', success: '#38b000', danger: '#e63946' },
+      red: { primary: '#e63946', secondary: '#6c757d', success: '#38b000', danger: '#e63946' },
+      orange: { primary: '#ff9e00', secondary: '#6c757d', success: '#38b000', danger: '#e63946' },
+      purple: { primary: '#000000', secondary: '#6c757d', success: '#38b000', danger: '#e63946' }
+    };
+
+    // Printer presets
+    const printerPresets = {
+      a4: { width: 210, height: 297, marginTop: 10, marginLeft: 10 },
+      zebra: { width: 102, height: 152, marginTop: 5, marginLeft: 5 },
+      tsc: { width: 102, height: 51, marginTop: 3, marginLeft: 3 }
+    };
+
+    function parsePaste(text) {
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const out = [];
+      for (const ln of lines) {
+        const parts = ln.includes('\t') ? ln.split('\t') : ln.split(',');
+        const barcode = (parts[0] || '').trim();
+        const sku = (parts[1] || '').trim();
+        const qty = parseInt((parts[2] || '1').trim()) || 1;
+        if (!barcode && !sku) continue;
+        out.push({ barcode, sku, qty });
+      }
+      return out;
+    }
+
+    function updateStatus(totalLabels) {
+      $('totalLabels').textContent = `${totalLabels} labels`;
+    }
+
+    function applyColorScheme(scheme) {
+      const colors = colorSchemes[scheme];
+      document.documentElement.style.setProperty('--primary', colors.primary);
+      document.documentElement.style.setProperty('--primary-dark', adjustColor(colors.primary, -20));
+      document.documentElement.style.setProperty('--success', colors.success);
+      document.documentElement.style.setProperty('--danger', colors.danger);
+    }
+
+    function adjustColor(color, amount) {
+      let usePound = false;
+      if (color[0] === "#") {
+        color = color.slice(1);
+        usePound = true;
+      }
+      const num = parseInt(color, 16);
+      let r = (num >> 16) + amount;
+      if (r > 255) r = 255;
+      else if (r < 0) r = 0;
+      let b = ((num >> 8) & 0x00FF) + amount;
+      if (b > 255) b = 255;
+      else if (b < 0) b = 0;
+      let g = (num & 0x0000FF) + amount;
+      if (g > 255) g = 255;
+      else if (g < 0) g = 0;
+      return (usePound ? "#" : "") + (g | (b << 8) | (r << 16)).toString(16).padStart(6, '0');
+    }
+
+    function buildLabels(data) {
+      const cols = parseInt($('cols').value) || 4;
+      $('labels').style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+      $('labels').innerHTML = '';
+
+      const bcHeight = parseInt($('bcHeight').value) || 60;
+      const bcWidth = parseFloat($('bcWidth').value) || 1;
+      const fontSize = parseInt($('fontSize').value) || 12;
+      const skuFontSize = parseInt($('skuFontSize').value) || 12;
+
+      let totalLabels = 0;
+
+      data.forEach(row => {
+        for (let i = 0; i < row.qty; i++) {
+          const div = document.createElement('div');
+          div.className = 'label';
+          
+          const skuDiv = document.createElement('div');
+          skuDiv.className = 'sku';
+          skuDiv.textContent = row.sku || '';
+          skuDiv.style.fontSize = skuFontSize + 'px';
+          skuDiv.style.color = colorSchemes[currentColorScheme].primary;
+          
+          const barcodeContainer = document.createElement('div');
+          barcodeContainer.className = 'barcode-container';
+          
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('width', '100%');
+          svg.setAttribute('height', bcHeight);
+          
+          try {
+            JsBarcode(svg, row.barcode || ' ', {
+              format: 'CODE128',
+              displayValue: false,
+              height: bcHeight,
+              width: bcWidth,
+              lineColor: colorSchemes[currentColorScheme].primary
+            });
+          } catch (e) {
+            console.error('Barcode generation error:', e);
+          }
+          
+          barcodeContainer.appendChild(svg);
+          
+          const valDiv = document.createElement('div');
+          valDiv.className = 'barcode-text';
+          valDiv.style.marginTop = '6px';
+          valDiv.style.fontSize = fontSize + 'px';
+          valDiv.textContent = row.barcode || '';
+          
+          div.appendChild(skuDiv);
+          div.appendChild(barcodeContainer);
+          div.appendChild(valDiv);
+          $('labels').appendChild(div);
+          
+          totalLabels++;
+        }
+      });
+      
+      updateStatus(totalLabels);
+    }
+
+    // Event Listeners
+    $('parseBtn').addEventListener('click', () => {
+      const text = $('pasteArea').value;
+      const parsed = parsePaste(text);
+      if (parsed.length === 0) {
+        alert('No valid data found. Please paste data in the format: Barcode, SKU, Quantity');
+        return;
+      }
+      buildLabels(parsed);
+    });
+
+    $('clearBtn').addEventListener('click', () => {
+      $('pasteArea').value = '';
+      $('labels').innerHTML = '';
+      updateStatus(0);
+    });
+
+    // Color scheme selection
+    document.querySelectorAll('.color-option').forEach(option => {
+      option.addEventListener('click', function() {
+        document.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('active'));
+        this.classList.add('active');
+        currentColorScheme = this.getAttribute('data-color');
+        applyColorScheme(currentColorScheme);
+        
+        // Rebuild labels with new color
+        const text = $('pasteArea').value;
+        const parsed = parsePaste(text);
+        if (parsed.length > 0) buildLabels(parsed);
+      });
+    });
+
+    // Printer preset selection
+    document.querySelectorAll('.printer-preset').forEach(preset => {
+      preset.addEventListener('click', function() {
+        document.querySelectorAll('.printer-preset').forEach(p => p.classList.remove('active'));
+        this.classList.add('active');
+        currentPrinter = this.getAttribute('data-preset');
+        
+        const presetConfig = printerPresets[currentPrinter];
+        $('paperWidth').value = presetConfig.width;
+        $('paperHeight').value = presetConfig.height;
+        $('marginTop').value = presetConfig.marginTop;
+        $('marginLeft').value = presetConfig.marginLeft;
+        
+        $('printerStatus').textContent = `${this.querySelector('h4').textContent} selected`;
+      });
+    });
+
+    // Tab switching
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+        
+        const tabId = this.getAttribute('data-tab');
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+        $(`${tabId}-tab`).classList.add('active');
+      });
+    });
+
+    // Zoom controls
+    $('zoomIn').addEventListener('click', () => {
+      currentZoom = Math.min(currentZoom + 0.1, 2);
+      $('labels').style.transform = `scale(${currentZoom})`;
+      $('labels').style.transformOrigin = 'top left';
+    });
+
+    $('zoomOut').addEventListener('click', () => {
+      currentZoom = Math.max(currentZoom - 0.1, 0.5);
+      $('labels').style.transform = `scale(${currentZoom})`;
+      $('labels').style.transformOrigin = 'top left';
+    });
+
+    $('zoomReset').addEventListener('click', () => {
+      currentZoom = 1;
+      $('labels').style.transform = 'scale(1)';
+    });
+
+    async function downloadPDF() {
+      $('printerStatus').textContent = 'Generating PDF...';
+      
+      const wrap = document.getElementById('printArea');
+      const canv = await html2canvas(wrap, { scale: 2 });
+      const img = canv.toDataURL('image/png');
+      const { jsPDF } = window.jspdf;
+      
+      const paperWidth = parseInt($('paperWidth').value) || 210;
+      const paperHeight = parseInt($('paperHeight').value) || 297;
+      const marginTop = parseInt($('marginTop').value) || 10;
+      const marginLeft = parseInt($('marginLeft').value) || 10;
+      
+      const doc = new jsPDF({ unit: 'mm', format: [paperWidth, paperHeight] });
+      const imgProps = doc.getImageProperties(img);
+      const pdfWidth = paperWidth - (marginLeft * 2);
+      const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+      
+      doc.addImage(img, 'PNG', marginLeft, marginTop, pdfWidth, pdfHeight);
+      doc.save('barcodes.pdf');
+      
+      $('printerStatus').textContent = 'PDF downloaded successfully';
+      setTimeout(() => {
+        $('printerStatus').textContent = `${document.querySelector('.printer-preset.active h4').textContent} selected`;
+      }, 3000);
+    }
+
+    $('downloadPdf').addEventListener('click', async () => {
+      try {
+        await downloadPDF();
+      } catch (e) {
+        alert('PDF generation error: ' + e.message);
+        $('printerStatus').textContent = 'PDF generation failed';
+      }
+    });
+
+    $('printBtn').addEventListener('click', () => {
+      $('printerStatus').textContent = 'Opening print dialog...';
+      window.print();
+      setTimeout(() => {
+        $('printerStatus').textContent = `${document.querySelector('.printer-preset.active h4').textContent} selected`;
+      }, 2000);
+    });
+
+    // Auto-generate on paste (for small datasets)
+    $('pasteArea').addEventListener('paste', () => {
+      setTimeout(() => {
+        const txt = $('pasteArea').value;
+        if (txt.split(/\r?\n/).length <= 200) {
+          const parsed = parsePaste(txt);
+          if (parsed.length) buildLabels(parsed);
+        }
+      }, 50);
+    });
+
+    // Initialize with default color scheme
+    applyColorScheme(currentColorScheme);
+  </script>
+</body>
+</html>
